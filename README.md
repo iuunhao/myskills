@@ -1,34 +1,34 @@
-# sk - Agent Skills Manager
+# msm - My Skill Manager
 
 A lightweight CLI to manage AI agent skills with portable configuration.
 
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/iuunhao/myskills/main/sk | bash
+curl -fsSL https://raw.githubusercontent.com/iuunhao/myskills/main/msm | bash
 ```
 
 ## Usage
 
 ```bash
 # Search for skills
-sk search git
+msm search git
 
 # Install a skill
-sk add anthropics/skills@docx
+msm add anthropics/skills@docx
 
 # List installed skills
-sk list
+msm list
 
 # Export/import configuration
-sk export
-sk import
+msm export
+msm import
 
 # Update skills
-sk update
+msm update
 
 # Remove a skill
-sk remove docx
+msm remove docx
 ```
 
 ## Configuration

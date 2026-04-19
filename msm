@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# sk - Agent Skills Manager
+# msm - My Skill Manager
 # A lightweight CLI to manage AI agent skills with portable config
-# Usage: sk <command> [options]
+# Usage: msm <command> [options]
 #
 # Commands:
 #   search <query>     Search skills from skills.sh
@@ -12,7 +12,7 @@
 #   export             Export installed skills to a portable config file
 #   import [file]      Install all skills from a config file
 #   info <name>        Show skill details
-#   init               Add 'sk' to your PATH
+#   init               Add 'msm' to your PATH
 
 set -euo pipefail
 
@@ -77,7 +77,7 @@ with open(config_path, 'w') as f:
 }
 
 cmd_search() {
-  local query="${1:?Usage: sk search <query>}"
+  local query="${1:?Usage: msm search <query>}"
   _info "Searching: $query"
   local encoded
   encoded=$(python3 -c "import urllib.parse,sys; print(urllib.parse.quote(sys.argv[1]))" "$query")
@@ -101,7 +101,7 @@ print(f'\n{len(skills)} results for \"{q}\"')
 }
 
 cmd_add() {
-  local pkg="${1:?Usage: sk add <source@skill>  (e.g. sk add anthropics/skills@docx)}"
+  local pkg="${1:?Usage: msm add <source@skill>  (e.g. msm add anthropics/skills@docx)}"
   _ensure_npx
   _info "Installing: $pkg (all agents)"
   npx -y skills@latest add "$pkg" -g -y --all
@@ -172,7 +172,7 @@ if desc_map:
 }
 
 cmd_remove() {
-  local name="${1:?Usage: sk remove <skill-name>}"
+  local name="${1:?Usage: msm remove <skill-name>}"
   _ensure_npx
   _info "Removing: $name"
   npx -y skills@latest remove "$name" -g -y
@@ -265,7 +265,7 @@ for name, info in skills_data.items():
 
 output = {
     '#': 'Agent Skills Config - Portable across machines',
-    '# Usage': 'sk import skills.json',
+    '# Usage': 'msm import skills.json',
     'skills': portable
 }
 
@@ -282,7 +282,7 @@ cmd_import() {
   local config_file="${1:-$SK_CONFIG}"
   if [ ! -f "$config_file" ]; then
     _err "Config file not found: $config_file"
-    _err "Usage: sk import [path/to/skills.json]"
+    _err "Usage: msm import [path/to/skills.json]"
     exit 1
   fi
   _ensure_npx
@@ -318,7 +318,7 @@ print(f'\nDone. Processed {total} skills.')
 }
 
 cmd_info() {
-  local name="${1:?Usage: sk info <skill-name>}"
+  local name="${1:?Usage: msm info <skill-name>}"
   if [ -f "$SK_LOCK" ]; then
     python3 -c "
 import json, sys
@@ -353,25 +353,25 @@ cmd_init() {
     *)      shell_profile="$HOME/.profile" ;;
   esac
 
-  if grep -q "myskills" "$shell_profile" 2>/dev/null; then
+  if grep -q "msm" "$shell_profile" 2>/dev/null; then
     _warn "Already configured in $shell_profile"
   else
-    printf '\n# Agent Skills Manager\nexport PATH="%s:$PATH"\n' "$SK_DIR" >> "$shell_profile"
+    printf '\n# My Skill Manager\nexport PATH="%s:$PATH"\n' "$SK_DIR" >> "$shell_profile"
     _ok "Added to $shell_profile"
   fi
 
-  chmod +x "$SK_DIR/sk"
+  chmod +x "$SK_DIR/msm"
   _ok "Script is executable"
-  _info "Run 'source $shell_profile' or restart your terminal to use 'sk'"
+  _info "Run 'source $shell_profile' or restart your terminal to use 'msm'"
 }
 
 cmd_help() {
   cat <<EOF
-${B}sk${R} - Agent Skills Manager
+${B}msm${R} - Agent Skills Manager
 
 ${B}Commands:${R}
   search <query>       Search skills from skills.sh
-  add <source@skill>   Install a skill for all agents (e.g. sk add anthropics/skills@docx)
+  add <source@skill>   Install a skill for all agents (e.g. msm add anthropics/skills@docx)
   list, ls             List installed skills
   remove <name>        Remove an installed skill
   update [name]        Update all or a specific skill
@@ -382,16 +382,16 @@ ${B}Commands:${R}
   help                 Show this help
 
 ${B}Portable Config:${R}
-  ${D}skills.json${R} - Export your skills, copy to another machine, run 'sk import'
+  ${D}skills.json${R} - Export your skills, copy to another machine, run 'msm import'
 
 ${B}Examples:${R}
-  sk search git
-  sk add anthropics/skills@docx
-  sk add vercel-labs/agent-browser@agent-browser
-  sk list
-  sk export
+  msm search git
+  msm add anthropics/skills@docx
+  msm add vercel-labs/agent-browser@agent-browser
+  msm list
+  msm export
   sk import skills.json
-  sk init
+  msm init
 EOF
 }
 
